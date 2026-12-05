@@ -1,5 +1,5 @@
 <p align="center" style="text-align: center;">
-	<img alt="Banner" src="https://i.ibb.co/mrPpcmGy/Mouse-Aim-Flight-Redux-Banner.png">
+	<img alt="Banner" src="https://cdn.jsdelivr.net/gh/aspctt/MouseAimFlightRedux@main/assets/banner.png">
 </p>
 
 <p align="center" style="text-align: center;">
