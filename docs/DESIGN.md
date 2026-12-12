@@ -231,6 +231,8 @@ It needs `KSPRoot` like the plugin, for Unity's vector maths. Nothing from KSP i
 
 With `--logger "console;verbosity=detailed"`, each flight prints its settle time, angle of attack, G, bank and input activity, and each terrain flight its lowest height and takeovers, for comparing tuning changes.
 
+GitHub Actions compiles the plugin and the tests on every change to the source or GameData (`.github/workflows/build.yml`), and keeps the built mod as a download. It can't run the tests: it compiles against KSP 1.12.5 DLLs with the code stripped out, and the tests need Unity's real vector maths, so run them before pushing.
+
 ## Compatibility
 
 - **KSP:** any 1.12 release, and 1.13 through KSP Retooled. One build covers both, compiled against 1.12.5 for .NET Framework 4.7.2. Retooled's Unity 6 moved `Event` to another assembly and still finds it at the old place, but 1.12 can't find it at the new one, so never compile against Retooled. KSP before 1.8 ran .NET 3.5, so it can't load there.

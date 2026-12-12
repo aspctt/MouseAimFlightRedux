@@ -1,0 +1,75 @@
+# Compiles the plugin and its tests on every change, and keeps the result as a download
+# for trying out. Releases are still built by hand from their tag.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "GameData/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "GameData/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only the newest commit on a branch is worth finishing.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    # The same folder twice: KSPBuildTools reads KSP_ROOT, and the project reads KSPRoot.
+    env:
+      KSP_ROOT: /tmp/ksp
+      KSPRoot: /tmp/ksp
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      # An empty KSP 1.12.5 folder for CKAN to install into.
+      - name: Set up CKAN
+        uses: KSPModdingLibs/KSPBuildTools/.github/actions/setup-ckan@1.1.1
+
+      - name: Install the mods it needs
+        uses: KSPModdingLibs/KSPBuildTools/.github/actions/install-dependencies@1.1.1
+        with:
+          dependency-identifiers: ClickThroughBlocker ToolbarController
+
+      # Compiles against KSPModdingLibs' KSP 1.12.5 DLLs, which have the code stripped out
+      # of them, since the real ones may not be redistributed. The tests are compiled but
+      # not run: they need Unity's real vector maths, so run them locally.
+      - name: Compile
+        uses: KSPModdingLibs/KSPBuildTools/.github/actions/compile@1.1.1
+        with:
+          solution-file-path: src/MouseAimFlightRedux.sln
+
+      # Kept inside a GameData folder, so the download is laid out like a release.
+      - name: Gather the mod
+        run: |
+          test -f GameData/MouseAimFlightRedux/Plugins/MouseAimFlightRedux.dll
+          mkdir dist
+          cp -r GameData dist/
+
+      - name: Upload the mod
+        uses: actions/upload-artifact@v7
+        with:
+          name: MouseAimFlightRedux
+          path: dist
+          if-no-files-found: error
