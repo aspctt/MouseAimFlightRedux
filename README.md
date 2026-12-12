@@ -3,8 +3,8 @@
 </p>
 
 <p align="center" style="text-align: center;">
-	<img alt="Version" src="https://img.shields.io/badge/Version-1.6.0-orange">
-	<img alt="Available for" src="https://img.shields.io/badge/Available_for-KSP_1.12.x-blue">
+	<img alt="Version" src="https://img.shields.io/badge/Version-1.6.1-orange">
+	<img alt="Available for" src="https://img.shields.io/badge/Available_for-KSP_1.12.x_--_1.13.x-blue">
 	<img alt="Requires" src="https://img.shields.io/badge/Requires-Click_Through_Blocker_%26_Toolbar_Controller-blueviolet">
 	<img alt="License" src="https://img.shields.io/badge/License-All_Rights_Reserved-red">
 </p>

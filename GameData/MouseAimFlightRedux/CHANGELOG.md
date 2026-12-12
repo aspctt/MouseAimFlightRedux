@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-12
+
+### Changed
+
+- Supports KSP 1.13, the KSP Retooled update, as well as 1.12
+
 ## [1.6.0] - 2026-09-30
 
 ### Added
@@ -136,7 +142,8 @@ First release. Mouse Aim Flight Redux continues Mouse Aim Flight 1.1.3 by tetryd
 - The toolbar button and its listeners were never cleaned up when leaving flight
 - Control surfaces docked or decoupled while mouse aim was on kept the wrong speed until the craft was reloaded
 
-[Unreleased]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.6.0...HEAD
+[Unreleased]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.6.1...HEAD
+[1.6.1]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.6.0...1.6.1
 [1.6.0]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.5.1...1.6.0
 [1.5.1]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/aspctt/MouseAimFlightRedux/compare/1.4.1...1.5.0

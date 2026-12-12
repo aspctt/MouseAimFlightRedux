@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<!--
-		KSPRoot is the Kerbal Space Program install the plugin compiles against.
+		KSPRoot is the Kerbal Space Program install the plugin compiles against. Use a 1.12
+		one, not KSP Retooled, see docs/DESIGN.md, "Compatibility".
 		Set it in MouseAimFlightRedux.csproj.user beside this file, which git ignores,
 		or as an environment variable:
 
@@ -16,7 +17,7 @@
 		<TargetFramework>net472</TargetFramework>
 		<AssemblyName>MouseAimFlightRedux</AssemblyName>
 		<RootNamespace>MouseAimFlightRedux</RootNamespace>
-		<Version>1.6.0</Version>
+		<Version>1.6.1</Version>
 		<LangVersion>12.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<WarningsAsErrors>nullable</WarningsAsErrors>

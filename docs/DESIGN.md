@@ -233,7 +233,7 @@ With `--logger "console;verbosity=detailed"`, each flight prints its settle time
 
 ## Compatibility
 
-- **KSP:** any 1.12 release, built against 1.12.5 for .NET Framework 4.7.2. KSP before 1.8 ran .NET 3.5, so it can't load there.
+- **KSP:** any 1.12 release, and 1.13 through KSP Retooled. One build covers both, compiled against 1.12.5 for .NET Framework 4.7.2. Retooled's Unity 6 moved `Event` to another assembly and still finds it at the old place, but 1.12 can't find it at the new one, so never compile against Retooled. KSP before 1.8 ran .NET 3.5, so it can't load there.
 - **Ferram Aerospace Research:** detected by assembly name, and the speed-up is skipped.
 - **Atmosphere Autopilot:** detected by assembly name and kept off unless the player lets them fly together, see "Other autopilots".
 - **ClickThroughBlocker, Toolbar Controller:** required, see "Windows and toolbar". Built against ClickThroughBlocker 2.1.10 and Toolbar Controller 0.1.9.
